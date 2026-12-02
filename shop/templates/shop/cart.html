@@ -25,13 +25,15 @@
                             <td><img src="{% static 'images/' %}{{ item.flower.image }}" alt=""></td>
                             <td>{{ item.flower.name }}</td>
                             <td>{{ item.flower.price }} ₽</td>
-                            <td class="quantity">
-                                <a href="{% url 'decrease_quantity' item.flower.id %}">−</a>
-                                <span>{{ item.quantity }}</span>
-                                <a href="{% url 'increase_quantity' item.flower.id %}">+</a>
+                                                       <td>
+                                <div class="quantity">
+                                    <a href="{% url 'decrease_quantity' item.flower.id %}">−</a>
+                                    <span>{{ item.quantity }}</span>
+                                    <a href="{% url 'increase_quantity' item.flower.id %}">+</a>
+                                </div>
                             </td>
                             <td>{{ item.summa }} ₽</td>
-                            <td>
+                                                       <td>
                                 <a href="{% url 'remove_from_cart' item.flower.id %}" class="remove">✕</a>
                             </td>
                         </tr>

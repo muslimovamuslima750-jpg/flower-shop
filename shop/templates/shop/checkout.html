@@ -29,4 +29,18 @@
     {% else %}
         <p>Корзина пуста. <a href="{% url 'catalog' %}">Перейти в каталог</a></p>
     {% endif %}
+    <!-- Скрипт для очистки поля телефона от букв -->
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        // Находим поле телефона по ID (Django автоматически создает id="id_phone")
+        const phoneInput = document.getElementById("id_phone");
+
+        if (phoneInput) {
+            phoneInput.addEventListener("input", function(e) {
+        
+                this.value = this.value.replace(/[^0-9\+\-\(\)\s]/g, '');
+            });
+        }
+    });
+</script>
 {% endblock %}

@@ -7,12 +7,18 @@
 
 body {
     font-family: 'Georgia', serif;
-    background: #fff9fb;
     color: #333;
     line-height: 1.6;
     padding: 0 16px;
+    
+    /* Наш новый фон с градиентами и текстурой */
+    background-color: #fff9fb;
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(248, 187, 208, 0.15), transparent 40%),
+        radial-gradient(circle at 85% 30%, rgba(252, 228, 236, 0.5), transparent 40%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.03'/%3E%3C/svg%3E");
+    background-attachment: fixed;
 }
-
 /* ===== Ссылки ===== */
 a {
     color: #c2185b;
@@ -26,9 +32,16 @@ a:hover {
 
 /* ===== Шапка ===== */
 header {
-    padding: 20px 0;
-    border-bottom: 1px solid #f8bbd0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 15px 0;
     margin-bottom: 24px;
+    
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(248, 187, 208, 0.5);
 }
 
 .header-top {
@@ -120,11 +133,11 @@ footer {
 }
 
 .card img {
-    width: 85%;          /* Чуть уже карточки */
-    aspect-ratio: 1 / 1; /* Делаем идеальный квадрат */
-    object-fit: cover;   /* Заполняем квадрат, обрезая лишнее по краям */
+    width: 85%;         
+    aspect-ratio: 1 / 1; 
+    object-fit: cover;   
     border-radius: 8px;
-    margin: 0 auto 12px; /* Центрируем */
+    margin: 0 auto 12px;
     display: block;
 } 
 
@@ -170,6 +183,7 @@ footer {
 input[type="text"],
 input[type="number"],
 input[type="email"],
+input[type="tel"],
 select,
 textarea {
     padding: 8px 12px;
@@ -183,26 +197,33 @@ textarea {
 }
 
 input:focus,
+input[type="tel"]:focus,
 select:focus,
 textarea:focus {
     outline: none;
     border-color: #c2185b;
 }
 
-button {
+button, .btn, .btn-small {
     padding: 10px 20px;
-    background: #c2185b;
+    background: linear-gradient(135deg, #d81b60 0%, #c2185b 50%, #880e4f 100%);
     color: #fff;
-    border: none;
-    border-radius: 6px;
+    border: 1px solid #880e4f;
+    border-radius: 8px;
     font-family: inherit;
     font-size: 14px;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(194, 24, 91, 0.2);
+    text-decoration: none;
+    display: inline-block;
 }
 
-button:hover {
-    background: #880e4f;
+button:hover, .btn:hover, .btn-small:hover {
+    background: linear-gradient(135deg, #e91e63 0%, #d81b60 50%, #c2185b 100%);
+    box-shadow: 0 6px 15px rgba(194, 24, 91, 0.3);
+    transform: translateY(-2px);
+    color: #fff;
 }
 
 /* Блок фильтров */
@@ -280,7 +301,7 @@ button:hover {
     color: #fff;
 }
 
-/* Двухколоночный вид на планшете и выше */
+
 @media (min-width: 768px) {
     .product {
         grid-template-columns: 1fr 1fr;
@@ -307,17 +328,19 @@ button:hover {
 }
 
 .cart-table th {
-    text-align: left;
+    text-align: center; 
     padding: 12px 8px;
     color: #880e4f;
     border-bottom: 2px solid #f8bbd0;
     font-size: 14px;
+    vertical-align: middle;
 }
 
 .cart-table td {
-    padding: 12px 8px;
+    padding: 16px 8px;
     border-bottom: 1px solid #fce4ec;
-    vertical-align: middle;
+    vertical-align: middle; 
+    text-align: center; 
 }
 
 .cart-table img {
@@ -327,24 +350,37 @@ button:hover {
     object-fit: cover;
     border-radius: 6px;
     display: block;
+    margin: 0 auto;
 }
+
 
 .quantity {
     display: flex;
     align-items: center;
-    gap: 8px;
+    justify-content: center; 
+    gap: 12px; 
+}
+
+.quantity span {
+    font-size: 16px;
+    font-weight: bold;
+    min-width: 20px; 
+    text-align: center;
 }
 
 .quantity a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 28px;
-    height: 28px;
+    width: 30px;
+    height: 30px;
     background: #fce4ec;
     border-radius: 50%;
     font-weight: bold;
+    font-size: 18px;
     color: #c2185b;
+    text-decoration: none;
+    transition: background 0.2s;
 }
 
 .quantity a:hover {
@@ -353,8 +389,13 @@ button:hover {
 
 .remove {
     color: #c2185b;
-    font-size: 18px;
+    font-size: 20px;
     font-weight: bold;
+    transition: color 0.2s;
+}
+
+.remove:hover {
+    color: #d32f2f;
 }
 
 .cart-total {
@@ -370,7 +411,7 @@ button:hover {
     font-size: 22px;
     margin-bottom: 16px;
 }
-/* ===== Оформление заказа ===== */
+
 .checkout {
     display: grid;
     grid-template-columns: 1fr;
@@ -431,7 +472,7 @@ button:hover {
     margin-top: 4px;
 }
 
-/* Две колонки на планшете и выше */
+
 @media (min-width: 768px) {
     .checkout {
         grid-template-columns: 1fr 1fr;
@@ -478,9 +519,9 @@ button:hover {
 .about li {
     margin-bottom: 8px;
 }
-/* ===== Главная страница ===== */
 
-/* Баннер */
+
+
 .hero {
     background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%);
     border-radius: 16px;
@@ -504,43 +545,71 @@ button:hover {
 .features {
     display: grid;
     grid-template-columns: 1fr;
-    gap: 16px;
-    margin-bottom: 32px;
+    gap: 24px;
+    margin-bottom: 40px;
 }
 
 .feature {
-    background: #fff;
-    border: 1px solid #f8bbd0;
+  background: #fad6e2;  
+    border: 1px solid #f8bbd0; /* Рамка в тон (или можешь убрать её) */
     border-radius: 10px;
-    padding: 20px;
+    padding: 30px 20px;
     text-align: center;
+    position: relative;
+    box-shadow: 0 6px 16px rgba(194, 24, 91, 0.08); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden; 
 }
 
-.feature-icon-img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-    margin-bottom: 12px;
-}с
+
+.feature:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(194, 24, 91, 0.1); 
+}
+
+
+.feature::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 3px;
+    background: #c2185b;
+    border-radius: 0 0 4px 4px; 
+}
+
 
 .feature h3 {
     color: #880e4f;
-    font-size: 16px;
-    margin-bottom: 6px;
+    font-size: 18px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
 }
 
 .feature p {
     color: #666;
     font-size: 14px;
+    line-height: 1.5;
 }
 
-/* Популярные товары */
+
+
+@media (min-width: 768px) {
+    .features {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+
 .popular h2 {
     text-align: center;
     margin-bottom: 24px;
 }
 
-/* Адаптивность */
+
 @media (min-width: 768px) {
     .hero {
         padding: 60px 40px;
@@ -560,7 +629,7 @@ button:hover {
         font-size: 38px;
     }
 }
-/* ===== Меню ===== */
+/* Меню */
 nav {
     display: flex;
     flex-wrap: wrap;
@@ -581,7 +650,7 @@ nav a:hover {
     background: #f8bbd0;
 }
 
-/* Активная страница в меню */
+
 nav a.active {
     background: #c2185b;
     color: #fff;
@@ -591,7 +660,7 @@ nav a.active:hover {
     background: #880e4f;
     color: #fff;
 }
-/* ===== Кнопки в карточке товара ===== */
+/* Кнопки в карточке товара  */
 .card-actions {
     display: flex;
     flex-direction: column;
@@ -627,7 +696,6 @@ nav a.active:hover {
     color: #c2185b;
 }
 
-/* На планшете и выше — кнопки в одну строку */
 @media (min-width: 768px) {
     .card-actions {
         flex-direction: row;
@@ -638,3 +706,5 @@ nav a.active:hover {
         width: auto;
     }
 }
+
+
